@@ -40,11 +40,13 @@
 
             if(humanChoice === "paper" && computerChoice === "rock" || humanChoice === "paper" && computerChoice === "rock" || humanChoice === "rock" && computerChoice === "scissors")
             {
-                console.log("you win.")
+                console.log("you win.") 
+                humanScore++;
             }
             if (humanChoice === "paper" && computerChoice === "scissors" || humanChoice === "rock" && computerChoice === "paper" || humanChoice === "scissors" && computerChoice === "rock")
             {
-                console.log("you lose.")
+                console.log("you lose.") 
+                computerScore++;
             }
             else if(humanChoice === "paper" && computerChoice === "paper" || humanChoice === "rock" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "scissors")
             {
@@ -60,11 +62,31 @@
         for( let i = 0; i < rounds; i++)
         {
         const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-        console.log(computerSelection);    
+        
+        const computerSelection = getComputerChoice();  
+
+        randomNum = Math.floor(Math.random() * 3) + 1;
+        
         playRound(humanSelection, computerSelection);
+
+        
         }
+           
+        if(humanScore > computerScore)
+         {
+            console.log("you are a winner, you win.")
+         }
+         else if(computerScore > humanScore)
+         {
+            console.log("you are a loser, you lost.")
+         }
+         else
+         (
+            console.log("you drew, you are mediocre.")
+         )
         }
+
+       
 
         playGame();
     </script>
