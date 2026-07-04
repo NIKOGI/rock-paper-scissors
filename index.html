@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let randomNum = Math.floor(Math.random() * 3) + 1;
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function getComputerChoice()
+        {
+            if(randomNum === 1)
+            {
+                return "rock";
+            }
+            else if(randomNum === 2)
+            {
+                return "paper";
+            }
+            else
+            {
+                return "scissors";
+            }
+        }
+
+        function getHumanChoice()
+        {
+            let userInput = prompt("rock, paper or scissors?");
+
+            return userInput;
+        }
+
+        function playRound(humanChoice, computerChoice)
+        {
+            humanChoice.toLowerCase();
+
+            if(humanChoice === "paper" && computerChoice === "rock" || humanChoice === "paper" && computerChoice === "rock" || humanChoice === "rock" && computerChoice === "scissors")
+            {
+                console.log("you win.")
+            }
+            if (humanChoice === "paper" && computerChoice === "scissors" || humanChoice === "rock" && computerChoice === "paper" || humanChoice === "scissors" && computerChoice === "rock")
+            {
+                console.log("you lose.")
+            }
+            else if(humanChoice === "paper" && computerChoice === "paper" || humanChoice === "rock" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "scissors")
+            {
+                console.log("you draw.")
+            }
+
+        }
+        
+        function playGame()
+        {
+        let rounds = 5;
+            
+        for( let i = 0; i < rounds; i++)
+        {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        console.log(computerSelection);    
+        playRound(humanSelection, computerSelection);
+        }
+        }
+
+        playGame();
+    </script>
+</body>
+</html>
