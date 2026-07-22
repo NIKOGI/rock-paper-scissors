@@ -6,13 +6,29 @@
     <title>Document</title>
 </head>
 <body>
+   
+    <button id="rock">rock</button>
+    <button id="paper">paper</button>
+    <button id="scissors">scissors</button>
+
+    <div class="results">
+
+    </div>
+   
+
     <script>
         let randomNum = Math.floor(Math.random() * 3) + 1;
         let humanScore = 0;
         let computerScore = 0;
+        const buttons = document.querySelectorAll("button");
+        const results = document.querySelector("div");
+        
+        
+
 
         function getComputerChoice()
         {
+            randomNum = Math.floor(Math.random() * 3) + 1;
             if(randomNum === 1)
             {
                 return "rock";
@@ -26,69 +42,64 @@
                 return "scissors";
             }
         }
-
-        function getHumanChoice()
-        {
-            let userInput = prompt("rock, paper or scissors?");
-
-            return userInput;
-        }
+    
+        
 
         function playRound(humanChoice, computerChoice)
         {
-            humanChoice.toLowerCase();
+           
 
-            if(humanChoice === "paper" && computerChoice === "rock" || humanChoice === "paper" && computerChoice === "rock" || humanChoice === "rock" && computerChoice === "scissors")
+            if(humanChoice === "paper" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "paper"|| humanChoice === "rock" && computerChoice === "scissors")
             {
-                console.log("you win.") 
                 humanScore++;
+                results.innerText = `you win || computers choice: ${computerChoice} || your score: ${humanScore} || computer score: ${computerScore}`;
             }
             if (humanChoice === "paper" && computerChoice === "scissors" || humanChoice === "rock" && computerChoice === "paper" || humanChoice === "scissors" && computerChoice === "rock")
             {
-                console.log("you lose.") 
                 computerScore++;
+                results.innerText = `you lose || computers choice: ${computerChoice} || your score: ${humanScore} || computer score: ${computerScore}`;
             }
             else if(humanChoice === "paper" && computerChoice === "paper" || humanChoice === "rock" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "scissors")
             {
-                console.log("you draw.")
+                results.innerText = `you draw || computers choice: ${computerChoice} || your score: ${humanScore} || computer score: ${computerScore}`;
             }
 
         }
         
-        function playGame()
-        {
-        let rounds = 5;
+      
+
+     
+        buttons.forEach((button) =>{
+
+        button.addEventListener("click", e => {
+
+        if(humanScore >=5 || computerScore >= 5) return;
+
+        let humanSelection = e.target.id;
             
-        for( let i = 0; i < rounds; i++)
-        {
-        const humanSelection = getHumanChoice();
-        
         const computerSelection = getComputerChoice();  
-
-        randomNum = Math.floor(Math.random() * 3) + 1;
         
-        playRound(humanSelection, computerSelection);
+            playRound(humanSelection, computerSelection);
 
+        if(humanScore >= 5)
+        {
+            results.innerText = `you are a winner, you win || the computers score was: ${computerScore}.`
+        }
+        else if(computerScore >= 5)
+        {
+            results.innerText = `you are a loser, you lost || your score was: ${humanScore}.`
+        }
+
+            })
         
-        }
-           
-        if(humanScore > computerScore)
-         {
-            console.log("you are a winner, you win.")
-         }
-         else if(computerScore > humanScore)
-         {
-            console.log("you are a loser, you lost.")
-         }
-         else
-         (
-            console.log("you drew, you are mediocre.")
-         )
-        }
+         })
+        
+      
+        
 
        
 
-        playGame();
+       
     </script>
 </body>
 </html>
